@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: signflow-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: starter
+    healthCheckPath: /health
+    envVars:
+      - key: SIGNFLOW_MODEL_PATH
+        value: models/best_model.pth
+      - key: SIGNFLOW_CLASS_MAP_PATH
+        value: models/class_map.json
+      - key: SIGNFLOW_DEVICE
+        value: cpu
+      - key: SIGNFLOW_LOG_LEVEL
+        value: INFO
