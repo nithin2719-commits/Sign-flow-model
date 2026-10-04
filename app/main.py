@@ -1,12 +1,17 @@
 import logging
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 
 from app.api.dependencies import initialize_model_manager, shutdown_model_manager
 from app.api.routes import health, model_info, predict
 from app.config import Settings
+
+STATIC_DIR = Path(__file__).parent / "static"
 
 
 @asynccontextmanager
@@ -43,6 +48,14 @@ def create_app() -> FastAPI:
     app.include_router(health.router, tags=["health"])
     app.include_router(model_info.router, prefix="/model", tags=["model"])
     app.include_router(predict.router, tags=["predict"])
+
+    # Web client: webcam + in-browser MediaPipe, talks to the routes above
+    app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
+
+    @app.get("/", include_in_schema=False)
+    def index():
+        return FileResponse(STATIC_DIR / "index.html")
+
     return app
 
 

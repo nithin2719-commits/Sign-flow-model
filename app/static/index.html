@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SignFlow — live ASL recognition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%237c6cff%22/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V6a2 2 0 0 0-4 0v5"/><path d="M14 10V4a2 2 0 0 0-4 0v2"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>
+      </div>
+      <div>
+        <div class="name">SignFlow</div>
+        <div class="sub">Live ASL recognition</div>
+      </div>
+    </div>
+    <div class="pills">
+      <span class="pill" id="pill-api"><i></i><span>API</span></span>
+      <span class="pill" id="pill-model"><span>model —</span></span>
+      <span class="pill mono" id="pill-fps">— fps</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="stage-col">
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-mode="camera" role="tab">Live camera</button>
+        <button class="tab" data-mode="replay" role="tab">Replay a recorded sign</button>
+      </div>
+
+      <div class="stage" id="stage">
+        <video id="video" playsinline muted></video>
+        <canvas id="overlay"></canvas>
+        <div class="stage-empty" id="stage-empty">
+          <div class="big">Show your hands to the camera</div>
+          <p>Landmarks are extracted in your browser with MediaPipe. Only the 92 tracked points per frame are sent to the API, never video.</p>
+          <button class="btn primary" id="btn-start">Start camera</button>
+        </div>
+        <div class="hud">
+          <span class="mono" id="hud-buffer">buffer 0</span>
+          <span class="mono" id="hud-hands">hands —</span>
+        </div>
+        <div class="legend">
+          <span><i style="background:var(--lips)"></i>lips</span>
+          <span><i style="background:var(--lhand)"></i>left hand</span>
+          <span><i style="background:var(--rhand)"></i>right hand</span>
+          <span><i style="background:var(--pose)"></i>pose</span>
+        </div>
+      </div>
+
+      <div class="replay-bar" id="replay-bar" hidden>
+        <span class="label">Recorded clips</span>
+        <div class="chips" id="sample-chips"></div>
+        <button class="btn" id="btn-demo">Play a sentence</button>
+      </div>
+    </section>
+
+    <aside class="side-col">
+      <div class="card prediction">
+        <div class="card-label">Current sign</div>
+        <div class="sign" id="pred-sign">—</div>
+        <div class="conf-row">
+          <div class="conf-track"><div class="conf-fill" id="pred-fill"></div></div>
+          <span class="mono" id="pred-conf">0%</span>
+        </div>
+        <div class="meta mono" id="pred-meta">waiting for frames</div>
+      </div>
+
+      <div class="card">
+        <div class="card-label">Top 5</div>
+        <ol class="topk" id="topk"></ol>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="card-label">Sentence</div>
+          <div class="actions">
+            <button class="btn ghost small" id="btn-speak" title="Read aloud">Speak</button>
+            <button class="btn ghost small" id="btn-back" title="Remove last word">Undo</button>
+            <button class="btn ghost small" id="btn-clear">Clear</button>
+          </div>
+        </div>
+        <div class="sentence" id="sentence"><span class="placeholder">Hold a sign, then drop your hands to add it.</span></div>
+      </div>
+    </aside>
+  </main>
+
+  <section class="vocab">
+    <div class="card-label">Vocabulary <span class="mono" id="vocab-count"></span></div>
+    <div class="vocab-chips" id="vocab"></div>
+  </section>
+
+  <footer class="foot">
+    <span>SignFlow · multi-stream landmark transformer</span>
+    <span class="mono" id="foot-api"></span>
+  </footer>
+
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+[
+ {
+  "sign": "hello",
+  "file": "hello.json",
+  "frames": 64
+ },
+ {
+  "sign": "please",
+  "file": "please.json",
+  "frames": 38
+ },
+ {
+  "sign": "yes",
+  "file": "yes.json",
+  "frames": 25
+ },
+ {
+  "sign": "no",
+  "file": "no.json",
+  "frames": 41
+ },
+ {
+  "sign": "drink",
+  "file": "drink.json",
+  "frames": 56
+ },
+ {
+  "sign": "water",
+  "file": "water.json",
+  "frames": 64
+ },
+ {
+  "sign": "mom",
+  "file": "mom.json",
+  "frames": 26
+ },
+ {
+  "sign": "dad",
+  "file": "dad.json",
+  "frames": 49
+ }
+]
